@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import './Home.css';
+import profilePic from '../assets/a.png'; // This imports the image correctly
 
 const Home = () => {
   // Typewriter Effect
@@ -46,7 +47,7 @@ const Home = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } // Smooth custom cubic-bezier
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } 
   };
 
   return (
@@ -105,7 +106,7 @@ const Home = () => {
               Hire Me
             </motion.a>
             <motion.a 
-              href="/resume.pdf" 
+              href={`${import.meta.env.BASE_URL}resume.pdf`} 
               download 
               className="btn btn-outline"
               whileHover={{ scale: 1.05 }}
@@ -129,7 +130,8 @@ const Home = () => {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
             <div className="image-border"></div>
-            <img src="/a.png" alt="Ghullam Abbas" className="profile-img" />
+            {/* FIXED IMAGE LINK - Now using the imported variable! */}
+            <img src={profilePic} alt="Ghullam Abbas" className="profile-img" />
           </motion.div>
         </motion.div>
 
